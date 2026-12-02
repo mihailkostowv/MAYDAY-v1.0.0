@@ -1,0 +1,55 @@
+appId: org.mayday.archive
+electronVersion: 45.2.3
+publish: null
+productName: MAYDAY
+copyright: Copyright © 2026 MAYDAY contributors
+
+directories:
+  app: app
+  output: release
+  buildResources: build
+
+files:
+  - package.json
+  - dist/**
+  - node_modules/**
+  - '!resources/**'
+  - '!**/*.map'
+
+extraResources:
+  - from: app/resources
+    to: resources
+
+asarUnpack:
+  - node_modules/@electric-sql/**
+
+npmRebuild: false
+nodeGypRebuild: false
+buildDependenciesFromSource: false
+
+win:
+  icon: build/icon.png
+  target:
+    - target: nsis
+      arch: [x64]
+  artifactName: ${productName}-Setup-${version}.${ext}
+
+nsis:
+  oneClick: false
+  perMachine: false
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: true
+  createStartMenuShortcut: true
+  shortcutName: MAYDAY
+  uninstallDisplayName: MAYDAY
+  deleteAppDataOnUninstall: false
+
+mac:
+  icon: build/icon.png
+  category: public.app-category.reference
+  target: [dmg]
+
+linux:
+  icon: build/icon.png
+  category: Education
+  target: [AppImage]

@@ -1,0 +1,31 @@
+.root {
+  font-size: var(--text-sm);
+  color: var(--color-text-secondary);
+}
+
+.summary {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-weight: 500;
+  color: inherit;
+  border-radius: var(--radius-xs);
+}
+
+.summary:hover {
+  color: var(--color-text);
+}
+
+.chevron {
+  display: inline-grid;
+  place-items: center;
+}
+
+.content {
+  overflow: hidden;
+}
+
+.inner {
+  padding-top: 6px;
+  line-height: 1.5;
+}

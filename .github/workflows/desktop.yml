@@ -1,0 +1,65 @@
+name: Desktop
+
+on:
+  push:
+    tags: ['v*']
+  schedule:
+    - cron: '17 3 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  windows:
+    name: Windows installer
+    runs-on: windows-latest
+    timeout-minutes: 340
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm test --workspace @mayday/desktop
+      - name: Cache source downloads
+        uses: actions/cache@v4
+        with:
+          path: .cache/sources
+          key: sources-${{ github.run_id }}
+          restore-keys: sources-
+      - name: Build archive snapshot from public sources
+        run: npm run snapshot --workspace @mayday/desktop -- --min-events 5000 --cache-dir ${{ github.workspace }}/.cache/sources
+        env:
+          NODE_OPTIONS: --max-old-space-size=6144
+          INGEST_USER_AGENT: MAYDAY-SnapshotBuilder/1.0 (+https://github.com/${{ github.repository }})
+      - name: Build installer
+        run: npm run desktop:dist:win
+        env:
+          CSC_IDENTITY_AUTO_DISCOVERY: 'false'
+      - name: Verify silent install
+        shell: pwsh
+        run: |
+          $installer = Get-ChildItem desktop/release/*.exe | Select-Object -First 1
+          $process = Start-Process -FilePath $installer.FullName -ArgumentList '/S' -Wait -PassThru
+          if ($process.ExitCode -ne 0) { throw "Installer exited with code $($process.ExitCode)" }
+          $exe = Join-Path $env:LOCALAPPDATA 'Programs\MAYDAY\MAYDAY.exe'
+          if (-not (Test-Path $exe)) { throw "MAYDAY.exe was not installed at $exe" }
+          Write-Host "Installed $exe"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: MAYDAY-windows
+          path: desktop/release/*.exe
+          if-no-files-found: error
+      - name: Publish release
+        if: startsWith(github.ref, 'refs/tags/v')
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" desktop/release/*.exe \
+            --title "MAYDAY $GITHUB_REF_NAME" \
+            --notes "Windows installer for MAYDAY $GITHUB_REF_NAME." \
+            || gh release upload "$GITHUB_REF_NAME" desktop/release/*.exe --clobber

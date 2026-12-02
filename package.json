@@ -1,0 +1,42 @@
+{
+  "name": "mayday",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Interactive 3D globe of documented aviation accidents, attacks and combat losses since 1939.",
+  "license": "MIT",
+  "workspaces": [
+    "packages/shared",
+    "server",
+    "client",
+    "desktop"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "npm run dev --workspace server & npm run dev --workspace client",
+    "dev:client": "npm run dev --workspace client",
+    "dev:server": "npm run dev --workspace server",
+    "build": "npm run build --workspace server && npm run build --workspace client",
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "test": "npm run test --workspaces --if-present",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "db:migrate": "npm run db:migrate --workspace server",
+    "ingest": "npm run ingest --workspace server --",
+    "desktop:start": "npm run start --workspace @mayday/desktop",
+    "desktop:dist:win": "npm run dist:win --workspace @mayday/desktop",
+    "data:sync": "npm run ingest -- sync",
+    "data:snapshot": "npm run snapshot --workspace @mayday/desktop --"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@types/node": "^26.6.6",
+    "eslint": "^10.14.0",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "prettier": "^3.9.10",
+    "typescript": "~6.0.0",
+    "typescript-eslint": "^8.72.2"
+  },
+  "type": "module"
+}

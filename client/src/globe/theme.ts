@@ -1,0 +1,20 @@
+export const globeTheme = {
+  space: '#0a0a0c',
+  globeBase: '#121b29',
+  horizon: '#1c2b45',
+  planeFatal: '#ff3b30',
+  planeNonFatal: '#ff8a80',
+  planeUnknown: '#d8a7a2',
+  planeHover: '#ffffff',
+  planeHalo: 'rgba(10, 10, 12, 0.85)',
+  highlight: '#ffb547',
+  highlightHalo: 'rgba(40, 24, 0, 0.9)',
+  route: '255, 181, 71',
+  label: {
+    background: 'rgba(18, 18, 22, 0.86)',
+    border: 'rgba(255, 255, 255, 0.16)',
+    text: '#f5f5f7',
+    secondary: 'rgba(235, 235, 245, 0.6)',
+  },
+  fontFamily: '"Inter Variable", -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", system-ui, sans-serif',
+} as const;

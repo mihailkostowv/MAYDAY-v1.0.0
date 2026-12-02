@@ -1,0 +1,30 @@
+.app {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  background: var(--color-bg);
+}
+
+.hiddenOnCompact {
+  visibility: hidden;
+}
+
+.banner {
+  position: absolute;
+  z-index: 40;
+  top: calc(var(--topbar-height) + var(--inset));
+  left: 50%;
+  transform: translateX(-50%);
+  max-width: min(520px, calc(100% - 32px));
+  padding: 10px 16px;
+  border-radius: var(--radius-md);
+  font-size: var(--text-sm);
+  font-weight: 500;
+  text-align: center;
+  color: #fff;
+  background: rgba(120, 18, 14, 0.85);
+  -webkit-backdrop-filter: var(--glass);
+  backdrop-filter: var(--glass);
+  border: 0.5px solid rgba(255, 69, 58, 0.5);
+  box-shadow: var(--shadow-popover);
+}

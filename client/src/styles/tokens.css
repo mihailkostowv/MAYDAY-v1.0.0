@@ -1,0 +1,80 @@
+:root {
+  --color-bg: #0a0a0c;
+  --color-bg-elevated: #111114;
+  --color-surface: rgba(26, 26, 30, 0.6);
+  --color-surface-strong: rgba(20, 20, 24, 0.8);
+  --color-surface-solid: #16161a;
+  --color-fill: rgba(255, 255, 255, 0.05);
+  --color-fill-hover: rgba(255, 255, 255, 0.08);
+  --color-fill-active: rgba(255, 255, 255, 0.12);
+  --color-border: rgba(255, 255, 255, 0.08);
+  --color-border-strong: rgba(255, 255, 255, 0.14);
+  --color-separator: rgba(255, 255, 255, 0.06);
+
+  --color-text: #f5f5f7;
+  --color-text-secondary: rgba(235, 235, 245, 0.62);
+  --color-text-tertiary: rgba(235, 235, 245, 0.38);
+
+  --color-accent: #ff3b30;
+  --color-accent-strong: #ff453a;
+  --color-accent-deep: #d70015;
+  --color-accent-soft: rgba(255, 59, 48, 0.14);
+  --color-accent-ring: rgba(255, 69, 58, 0.45);
+
+  --color-highlight: #ffb547;
+  --color-highlight-soft: rgba(255, 181, 71, 0.14);
+  --color-highlight-ring: rgba(255, 181, 71, 0.5);
+
+  --color-success: #30d158;
+
+  --radius-xs: 6px;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 20px;
+  --radius-pill: 999px;
+
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+
+  --font-sans: 'Inter Variable', -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', system-ui, sans-serif;
+  --font-display:
+    'Inter Variable', -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', system-ui, sans-serif;
+  --font-mono: ui-monospace, 'SF Mono', 'JetBrains Mono', Menlo, Consolas, monospace;
+
+  --text-xs: 11px;
+  --text-sm: 12.5px;
+  --text-md: 13.5px;
+  --text-lg: 15px;
+  --text-xl: 18px;
+  --text-2xl: 24px;
+  --text-3xl: 30px;
+
+  --shadow-panel:
+    0 0 0 0.5px rgba(0, 0, 0, 0.6), inset 0 1px 0 0 rgba(255, 255, 255, 0.14),
+    inset 0 0 0 0.5px rgba(255, 255, 255, 0.05), inset 0 -18px 32px -24px rgba(255, 255, 255, 0.05),
+    0 22px 56px -14px rgba(0, 0, 0, 0.65), 0 4px 14px -4px rgba(0, 0, 0, 0.4);
+  --shadow-popover:
+    0 0 0 0.5px rgba(0, 0, 0, 0.6), inset 0 1px 0 0 rgba(255, 255, 255, 0.12), 0 10px 30px -6px rgba(0, 0, 0, 0.55);
+  --glass: saturate(185%) blur(30px);
+  --glass-sheen: linear-gradient(180deg, rgba(255, 255, 255, 0.07) 0%, rgba(255, 255, 255, 0.015) 28%, transparent 60%);
+
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --duration-fast: 120ms;
+  --duration-base: 200ms;
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  :root {
+    --color-surface: var(--color-surface-solid);
+    --color-surface-strong: var(--color-surface-solid);
+    --glass: none;
+    --glass-sheen: none;
+  }
+}

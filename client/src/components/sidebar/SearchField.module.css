@@ -1,0 +1,99 @@
+.field {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 36px;
+  padding: 0 8px 0 11px;
+  border-radius: 10px;
+  background: rgba(118, 118, 128, 0.18);
+  border: 0.5px solid var(--color-border);
+  transition:
+    background-color var(--duration-fast) var(--ease-out),
+    box-shadow var(--duration-base) var(--ease-out);
+}
+
+.field:focus-within {
+  background: rgba(118, 118, 128, 0.24);
+  box-shadow:
+    0 0 0 3px var(--color-accent-soft),
+    0 0 0 1px var(--color-accent-ring);
+}
+
+.field[data-busy]::after {
+  content: '';
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  bottom: -0.5px;
+  height: 1.5px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, transparent, var(--color-accent-strong), transparent);
+  background-size: 50% 100%;
+  background-repeat: no-repeat;
+  animation: sweep 900ms var(--ease-in-out) infinite;
+}
+
+@keyframes sweep {
+  from {
+    background-position: -100% 0;
+  }
+  to {
+    background-position: 200% 0;
+  }
+}
+
+.icon {
+  color: var(--color-text-tertiary);
+  flex: none;
+}
+
+.field input {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  background: none;
+  border: 0;
+  outline: none;
+  font-size: var(--text-md);
+}
+
+.field input::placeholder {
+  color: var(--color-text-tertiary);
+}
+
+.field input::-webkit-search-cancel-button {
+  display: none;
+}
+
+.clear {
+  display: grid;
+  place-items: center;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  color: var(--color-bg);
+  background: var(--color-text-tertiary);
+}
+
+.clear:hover {
+  background: var(--color-text-secondary);
+}
+
+.hint {
+  flex: none;
+  padding: 2px 6px;
+  border-radius: 5px;
+  font-family: var(--font-sans);
+  font-size: 10.5px;
+  font-weight: 500;
+  color: var(--color-text-tertiary);
+  border: 0.5px solid var(--color-border-strong);
+  background: rgba(255, 255, 255, 0.03);
+}
+
+@media (hover: none) {
+  .hint {
+    display: none;
+  }
+}

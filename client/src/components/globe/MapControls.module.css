@@ -1,0 +1,38 @@
+.controls {
+  position: absolute;
+  z-index: 18;
+  top: calc(var(--topbar-height) + var(--inset));
+  right: var(--inset);
+  display: grid;
+  gap: 8px;
+  transition: transform 520ms var(--ease-out);
+}
+
+.group {
+  display: grid;
+  border-radius: var(--radius-md);
+  background-color: var(--color-surface);
+  background-image: var(--glass-sheen);
+  -webkit-backdrop-filter: var(--glass);
+  backdrop-filter: var(--glass);
+  border: 0.5px solid var(--color-border-strong);
+  box-shadow: var(--shadow-popover);
+  overflow: hidden;
+}
+
+.group button {
+  border-radius: 0;
+  color: var(--color-text);
+}
+
+.divider {
+  height: 0.5px;
+  margin: 0 7px;
+  background: var(--color-border-strong);
+}
+
+@media (max-width: 860px) {
+  .controls {
+    display: none;
+  }
+}

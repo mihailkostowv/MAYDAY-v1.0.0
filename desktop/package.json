@@ -1,0 +1,31 @@
+{
+  "name": "@mayday/desktop",
+  "productName": "MAYDAY",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Desktop edition of the MAYDAY aviation accident archive.",
+  "author": "MAYDAY contributors",
+  "license": "MIT",
+  "scripts": {
+    "build": "npm run build --workspace @mayday/client && tsup && node scripts/stage.mjs",
+    "start": "npm run build && electron app",
+    "dist:win": "npm run build && electron-builder --win nsis --x64 --publish never",
+    "dist:dir": "npm run build && electron-builder --dir --publish never",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "test": "vitest run",
+    "snapshot": "tsx scripts/build-snapshot.ts"
+  },
+  "devDependencies": {
+    "electron": "45.2.3",
+    "electron-builder": "^26.18.0",
+    "tsup": "^9.0.0",
+    "tsx": "^4.23.15",
+    "vitest": "^5.1.0"
+  },
+  "dependencies": {
+    "@electric-sql/pglite": "^0.5.16",
+    "@electric-sql/pglite-postgis": "^0.2.16",
+    "@mayday/server": "^1.0.0",
+    "@mayday/shared": "^1.0.0"
+  }
+}

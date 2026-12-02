@@ -1,0 +1,18 @@
+.hud {
+  position: absolute;
+  z-index: 60;
+  top: calc(var(--topbar-height) + var(--inset));
+  left: 50%;
+  transform: translateX(-50%);
+  margin: 0;
+  padding: 8px 12px;
+  border-radius: var(--radius-md);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  line-height: 1.5;
+  color: #d1fadf;
+  background: rgba(5, 8, 6, 0.82);
+  border: 0.5px solid rgba(48, 209, 88, 0.35);
+  pointer-events: none;
+  white-space: pre;
+}

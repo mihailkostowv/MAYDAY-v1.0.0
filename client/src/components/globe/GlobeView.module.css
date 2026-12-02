@@ -1,0 +1,51 @@
+.root {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse 60% 55% at 58% 55%, rgba(40, 60, 100, 0.22), transparent 70%),
+    radial-gradient(ellipse 90% 80% at 50% 50%, #0d0e13 0%, var(--color-bg) 75%);
+}
+
+.root > .map {
+  position: absolute;
+  inset: 0;
+}
+
+.tooltip {
+  position: absolute;
+  z-index: 15;
+  top: 0;
+  left: 0;
+  display: grid;
+  gap: 1px;
+  max-width: 280px;
+  padding: 7px 10px 8px;
+  border-radius: 10px;
+  pointer-events: none;
+  background: rgba(22, 22, 26, 0.88);
+  -webkit-backdrop-filter: saturate(160%) blur(14px);
+  backdrop-filter: saturate(160%) blur(14px);
+  border: 0.5px solid var(--color-border-strong);
+  box-shadow: var(--shadow-popover);
+  opacity: 0;
+  transition: opacity 120ms var(--ease-out);
+  will-change: transform, opacity;
+}
+
+.tooltip[data-visible='true'] {
+  opacity: 1;
+}
+
+.tooltipTitle {
+  overflow: hidden;
+  font-size: var(--text-sm);
+  font-weight: 600;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.tooltipMeta {
+  font-size: 11px;
+  color: var(--color-text-secondary);
+}

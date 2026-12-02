@@ -1,0 +1,26 @@
+.root {
+  position: absolute;
+  inset: 0;
+  background: var(--color-bg);
+}
+
+.unavailable {
+  position: absolute;
+  top: 50%;
+  left: calc(50% + (var(--sidebar-width) + var(--inset)) / 2);
+  width: min(420px, calc(100% - 32px));
+  translate: -50% -50%;
+  text-align: center;
+}
+
+.unavailableTitle {
+  font-size: var(--text-xl);
+  font-weight: 700;
+}
+
+.unavailableBody {
+  margin-top: 6px;
+  font-size: var(--text-sm);
+  line-height: 1.55;
+  color: var(--color-text-secondary);
+}

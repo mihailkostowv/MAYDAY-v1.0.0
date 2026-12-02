@@ -1,0 +1,38 @@
+services:
+  db:
+    image: postgis/postgis:16-3.4
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: mayday
+      POSTGRES_PASSWORD: mayday
+      POSTGRES_DB: mayday
+    ports:
+      - '5432:5432'
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U mayday -d mayday']
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  app:
+    build: .
+    restart: unless-stopped
+    environment:
+      DATABASE_URL: postgres://mayday:mayday@db:5432/mayday
+      CORS_ORIGIN: http://localhost:4000
+      AUTO_SYNC: ${AUTO_SYNC:-weekly}
+      SYNC_CACHE_DIR: /data/cache
+      INGEST_USER_AGENT: ${INGEST_USER_AGENT:-MAYDAY-Ingest/1.0}
+    ports:
+      - '4000:4000'
+    volumes:
+      - sources:/data/cache
+    depends_on:
+      db:
+        condition: service_healthy
+
+volumes:
+  pgdata:
+  sources:
